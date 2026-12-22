@@ -1,0 +1,41 @@
+{
+  "repository": "nvidia/SOMA-X",
+  "revision": "v0.3.3",
+  "files": [
+    {
+      "file": "SOMA_neutral.npz",
+      "bytes": 26608121,
+      "sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63"
+    },
+    {
+      "file": "SOMA_template_rig.usda",
+      "bytes": 28306038,
+      "sha256": "a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856"
+    },
+    {
+      "file": "SOMA_procedural_transforms.json",
+      "bytes": 20045,
+      "sha256": "9853e19ab51625ffaa7d9e7ccf0e443272c2740837604e6bacd66604e8edf509"
+    },
+    {
+      "file": "SOMAHand.npz",
+      "bytes": 993833,
+      "sha256": "233e9225c1da05c6a3dd98107b9f027f2366e3b972bbe67e0d164e5d28619fff"
+    },
+    {
+      "file": "MHR/mhr_model_lod1.pt",
+      "bytes": 696110248,
+      "sha256": "352e271a6c42729c68554ceaea0c955e866970160c31e35506d782dc0f7377bc"
+    },
+    {
+      "file": "MHR/base_body_lod1.obj",
+      "bytes": 2277452,
+      "sha256": "e8bbb3f3681d76737635c10a9e6f6a058ad3d9be5a75547f84a578cea572e916"
+    },
+    {
+      "file": "MHR/SOMA_wrap_lod1.obj",
+      "bytes": 1816801,
+      "sha256": "9ab7a2328d5b026c17ef1d09ed692ffeb68f96d3fc74970cba72e667dbe0f728"
+    }
+  ]
+}

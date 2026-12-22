@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "Tachintech/TachinPose-VET",
+    "revision": "58a4d5bf991a22fa6fbf47f9807d7b005d037927",
+    "directory": "weights",
+    "files": {
+      "model.safetensors": "2d27e9f1776ec6e8b8a1cf6de2f81eebd282ea1be096e00516f236935a1fb4c0",
+      "glove_rtdetrv2_r18_e62.ts": "73daa4389877f7c80d977863dc47f0dc7c66b60fca4b05e31b72b68cf1dafe5d",
+      "config.json": "14a353b148dc9e3f53b986b04550a57268ac1283f71bfe38d5266802a4f9f2d3"
+    }
+  },
+  {
+    "repo": "robbyant/lingbot-touch-small",
+    "revision": "38cca106c5a989a7bb973d20b2d65027b4b2a2b4",
+    "directory": "weights/lingbot",
+    "files": {
+      "encoder.pt": "f87cdc173742303f7d4be964c54c93a41856694f6f03a46faf2c1bf7d885f281",
+      "config.json": "67bdfaa983d515fd86c260c9d16d7ed40cfb015edb388bb837c28bc56245ee64"
+    }
+  },
+  {
+    "repo": "nvidia/SOMA-X",
+    "revision": "d281db2d01553f7230c56e764cec00fe27ef23f7",
+    "directory": "assets/soma",
+    "manifest": "assets/soma/asset_manifest.json"
+  }
+]
