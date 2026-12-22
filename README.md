@@ -16,7 +16,7 @@ cd TachinPose-VET
 bash start.sh --demo
 ```
 
-The demo downloads the 30-second ball recording (about 69 MB). It requires curl, unzip and GNU coreutils. Select **ball_handling** and click **Run selected**. Use `bash start.sh --demo all` for both ball and pen recordings, or `bash start.sh /absolute/path/to/recordings /absolute/path/to/results` for your own data. [Preview both recordings](https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/demo_preview.mp4) · [Example data terms](examples/DATA_LICENSE.txt)
+The demo downloads the 30-second sandwich recording (about 70 MB). It requires curl, unzip and GNU coreutils. Select **sandwich** and click **Run selected**. Use `bash start.sh --demo all` for both sandwich and packing recordings, or `bash start.sh /absolute/path/to/recordings /absolute/path/to/results` for your own data. [Preview both recordings](https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/demo_preview.mp4) · [Example data terms](examples/DATA_LICENSE.txt)
 
 Open [the workstation](http://127.0.0.1:8820) to queue recordings. Choose **Vision only** for stereo without gloves or **World** for visual-inertial tracking and LeRobot export. See the [workstation guide](docs/local.md) for inputs, GPU settings, offline use and source builds.
 
@@ -50,8 +50,8 @@ python download_weights.py --check
 To test the installation with stereo video and glove signals, run the following commands. See the [example guide](examples/README.md) for vision-only and World modes. The recordings retain the device's unverified calibration warning.
 
 ```bash
-bash examples/download_examples.sh ball
-python infer.py --input examples/data/ball_handling --mode camera --output outputs/ball_camera
+bash examples/download_examples.sh sandwich
+python infer.py --input examples/data/sandwich --mode camera --output outputs/sandwich_camera
 ```
 
 | Source | Installed files | Local directory |

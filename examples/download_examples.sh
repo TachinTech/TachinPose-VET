@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Download verified recordings without starting Docker or Python.
 set -euo pipefail
-usage() { echo "Usage: bash download_examples.sh [ball|pen|all] [DIRECTORY]"; }
+usage() { echo "Usage: bash download_examples.sh [sandwich|packing|all] [DIRECTORY]"; }
 die() { echo "$*" >&2; exit 1; }
 (( $# <= 2 )) || { usage >&2; exit 2; }
-case "${1:-ball}" in
-  ball) selected=(ball) ;;
-  pen) selected=(pen) ;;
-  all) selected=(ball pen) ;;
+case "${1:-sandwich}" in
+  sandwich) selected=(sandwich) ;;
+  packing) selected=(packing) ;;
+  all) selected=(sandwich packing) ;;
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -49,11 +49,11 @@ install_example() (
 )
 for item in "${selected[@]}"; do
   case "$item" in
-    ball) install_example ball_handling \
-      4b15d0ff136deaef4550f0274f465e3b1c63c76b795c769af52e3fd3a258740a \
-      e1578575aff58f2363bd6f659bac055b9122a2408259ed031bc05cdeb4bfc8f6 ;;
-    pen) install_example pen_handling \
-      53bd69e83151f4896fdf0976333d2f17fc0704a605b7e5e257fd4b4270c44be4 \
-      a2e13d961a2a268375db2d7ef42967dfe46c3a5e57b6b8a4f4b6a362fb5f8381 ;;
+    sandwich) install_example sandwich \
+      14a966dcb120b5dda40e940ec43407cf4fb033aa6d97fdb61c3ca1e873bca19a \
+      c92e7339f88926b979a4d173b2f426e5a18365acada992c39663ea140b0ea33c ;;
+    packing) install_example packing \
+      5ccde75e9d5ab4fad2c7451f1f9b93cd3f64829f9f6e956135b34e56203200e2 \
+      6b786e20dce397aa454f509942676c37330e627a13dc7301c751e490da395c8f ;;
   esac
 done

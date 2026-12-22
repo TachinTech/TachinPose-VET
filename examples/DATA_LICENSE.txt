@@ -1,7 +1,7 @@
 TachinPose-VET example data terms
 Copyright 2026 TachinTech. All rights reserved.
 
-These terms cover the ball_handling and pen_handling recordings, their
+These terms cover the sandwich and packing recordings, their
 associated sensor and calibration data, and the demonstration preview.
 
 TachinTech permits you to download, unpack and run these examples for the
