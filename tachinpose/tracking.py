@@ -8,8 +8,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from gem.common.fisheye import FisheyeCamera, perspective_crop
-from tachinpose_v17.data import calibration, CROP_EDGE_SCALE
-from tachinpose_v17.short_gap import ShortGapConfig, repair_view, pack_stereo_tracks
+from tachinpose.data import calibration, CROP_EDGE_SCALE
+from tachinpose.short_gap import ShortGapConfig, repair_view, pack_stereo_tracks
 
 
 def track_session(session, detector, *, batch_size=8, max_missing_frames=3):

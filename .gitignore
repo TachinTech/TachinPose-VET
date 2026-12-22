@@ -8,7 +8,7 @@ __pycache__/
 /weights/
 /assets/soma/*
 !/assets/soma/asset_manifest.json
-/TachinSLAM/.local/
+/SLAM/.local/
 /data/
 /outputs/
 /session/

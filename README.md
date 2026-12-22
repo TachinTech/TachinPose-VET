@@ -75,7 +75,7 @@ World reconstruction also needs a synchronized IMU stream, the transform from ca
 ```bash
 curl -fsSL https://gitlab.com/VladyslavUsenko/basalt/-/raw/master/scripts/install.sh -o /tmp/basalt-install.sh
 sh /tmp/basalt-install.sh
-source TachinSLAM/scripts/basalt/env_basalt.sh
+source SLAM/scripts/basalt/env_basalt.sh
 command -v basalt_vio
 test -f "$BASALT_VIO_CONFIG"
 python infer.py --input ./recording --mode world --output ./outputs/world

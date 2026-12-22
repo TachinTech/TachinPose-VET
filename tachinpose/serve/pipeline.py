@@ -26,7 +26,7 @@ def slam_threads():
 
 
 def run_slam(session, output, calib):
-    root = REPO / "TachinSLAM"
+    root = REPO / "SLAM"
     env = os.environ.copy()
     env.update(
         SCENE_NAME=session.name,

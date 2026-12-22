@@ -36,9 +36,9 @@ def main():
         parser.error("Use an extracted input session and a new output directory outside it.")
     # Container users mapped by numeric UID may have no passwd entry for PyTorch.
     os.environ.setdefault("USER", str(os.getuid()))
-    from tachinpose_v17.serve.pipeline import Runtime
-    from tachinpose_v17.serve.local_calibration import geometry_source, select_mode
-    from tachinpose_v17.serve.ingest import require_glove_input
+    from tachinpose.serve.pipeline import Runtime
+    from tachinpose.serve.local_calibration import geometry_source, select_mode
+    from tachinpose.serve.ingest import require_glove_input
 
     if not args.vision_only:
         require_glove_input(src)

@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 
-from tachinpose_v17.assets import ROOT, assets, check_assets
-from tachinpose_v17.provenance import file_sha256
+from tachinpose.assets import ROOT, assets, check_assets
+from tachinpose.provenance import file_sha256
 
 
 def download():

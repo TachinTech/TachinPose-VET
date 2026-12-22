@@ -48,9 +48,9 @@ The NPZ files use the recorder's native array layout. Keep the time dimension fi
 
 | Stream | Time key in seconds | Data keys |
 | --- | --- | --- |
-| Tactile | `timestamps` | Sensor patches named `tactile_0`, `tactile_1`, etc. See the [slot list](../tachinpose_v17/geometry/tactile_tokens.py) and [left and right layouts](../configs/tactile_skin/). |
+| Tactile | `timestamps` | Sensor patches named `tactile_0`, `tactile_1`, etc. See the [slot list](../tachinpose/geometry/tactile_tokens.py) and [left and right layouts](../configs/tactile_skin/). |
 | Fingertips | `received_timestamp_sec` | `positions_mm` of shape `[N,5,3]`, `quaternions_wxyz` or `quaternions_xyzw` of shape `[N,5,4]`, and `valid` of shape `[N,5]` |
-| Skeleton | `emf_received_timestamp_sec` or `received_timestamp_sec` | `positions_local_mm` of shape `[N,J,3]` and optional `metadata_json` with `node_names`. See the [default node order](../tachinpose_v17/serve/pro_sensors.py). |
+| Skeleton | `emf_received_timestamp_sec` or `received_timestamp_sec` | `positions_local_mm` of shape `[N,J,3]` and optional `metadata_json` with `node_names`. See the [default node order](../tachinpose/serve/pro_sensors.py). |
 
 For each stereo pair, inference uses the most recent available glove sample within 100 ms. It reports missing streams in the run log and coverage in `infer_meta.json`. Zero tactile response is valid. The normalized signals are unitless. If neither hand has any aligned glove observation, fusion stops with `NO_GLOVE_INPUT`. Use `--vision-only` to bypass the glove streams explicitly.
 
