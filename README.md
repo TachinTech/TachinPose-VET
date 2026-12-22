@@ -6,7 +6,21 @@ TachinPose-VET reconstructs both hands in 3D from synchronized egocentric stereo
 
 This repository contains the offline inference code for release 1.5.1. The detector was trained on sensing gloves. Accuracy on bare hands has not been established.
 
-## Install
+## Option A — Docker Web Workstation (recommended)
+
+On Linux with an NVIDIA GPU, Docker and the NVIDIA Container Toolkit, run the following commands. The launcher downloads the model files on first use and keeps them in a local cache.
+
+```bash
+git clone https://github.com/TachinTech/TachinPose-VET.git
+cd TachinPose-VET
+bash start.sh /absolute/path/to/recordings /absolute/path/to/results
+```
+
+Open [the workstation](http://127.0.0.1:8820) to queue recordings. Choose **Vision only** for stereo without gloves or **World** for visual-inertial tracking and LeRobot export. See the [workstation guide](docs/local.md) for inputs, GPU settings, offline use and source builds.
+
+## Option B — Python Inference
+
+### Install
 
 Use Linux x86-64, Python 3.12 and an NVIDIA GPU. Start with one process on one GPU. Allow about 4.6 GB for model files, plus space for the Python environment, decoded frames and outputs. The commands below target CUDA 12.9. Check that your NVIDIA driver supports the selected [PyTorch build](https://pytorch.org/get-started/previous-versions/).
 
@@ -22,7 +36,7 @@ python -m pip check
 python -c 'import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))'
 ```
 
-## Download the models
+### Download the models
 
 Review the [component licenses](THIRD_PARTY_NOTICES.md) before downloading. The installer uses public Hugging Face repositories and verifies SHA-256 checksums. It skips files that already match.
 
@@ -39,11 +53,11 @@ python download_weights.py --check
 
 The model loads the same architecture in both input modes. Download all 12 files even for vision-only inference. The [revision pins](configs/weights.json) select the exact encoder used during training. Later LingBot bundles contain different weights. For offline use, copy the complete checkout with the downloaded directories to the target machine and run `python download_weights.py --check` there.
 
-## Reconstruct one session
+### Reconstruct one session
 
 Pass a directory containing one unpacked recording. Each command writes to a new directory outside the input. Existing outputs are protected from overwriting.
 
-### Stereo video only
+#### Stereo video only
 
 ```text
 session/
@@ -58,7 +72,7 @@ For synchronized, equal-length videos with the same frame rate, the two streams 
 python infer.py --input ./session --vision-only --output ./outputs/stereo
 ```
 
-### Stereo video with glove recordings
+#### Stereo video with glove recordings
 
 Keep the recorder's camera timestamp tables and glove NPZ files together with the two videos. The reader accepts the [original recorder names and standardized names](docs/inputs.md). It can read the calibration embedded in `meta_data.json`. A user-supplied `calibration.json` takes precedence.
 
@@ -68,7 +82,7 @@ python infer.py --input ./recording --mode camera --output ./outputs/fused
 
 Use `--mesh` to save camera-space meshes. The default device is `cuda:0`. For a different GPU, use `--device cuda:1` or set `CUDA_VISIBLE_DEVICES` before launching the process. Use `python infer.py --help` to list the options.
 
-### World coordinates with Basalt
+#### World coordinates with Basalt
 
 World reconstruction also needs a synchronized IMU stream, the transform from cam0 to the IMU, and [Basalt](https://gitlab.com/VladyslavUsenko/basalt). Camera-only reconstruction skips Basalt. To install the upstream release under `~/.local`, download and review its installer, then run it.
 

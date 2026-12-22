@@ -1,0 +1,65 @@
+name: Publish Local workstation
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workstation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'TachinTech/TachinPose-VET' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      packages: write
+    env:
+      IMAGE: ghcr.io/tachintech/tachinpose-vet
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release inputs
+        run: |
+          set -euo pipefail
+          version=${GITHUB_REF_NAME#v}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fq "$IMAGE:$version" start.sh
+          grep -Fq "org.opencontainers.image.version=\"$version\"" docker/Dockerfile
+          bash -n start.sh
+          bash -n docker/entrypoint.sh
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Reserve space for the CUDA wheels on the disposable runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          if (( $(df --output=avail -k / | tail -1) < 33554432 )); then
+            sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          fi
+          df -h /
+      - name: Build and push the Linux GPU image
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --name vet-release --driver docker-container --use
+          docker buildx build --platform linux/amd64 --file docker/Dockerfile \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:$VERSION" --tag "$IMAGE:latest" \
+            --metadata-file "$RUNNER_TEMP/build.json" --output type=registry,compression=gzip,compression-level=1 .
+          jq -er '."containerimage.digest"' "$RUNNER_TEMP/build.json" > IMAGE_DIGEST
+          docker buildx imagetools inspect "$IMAGE@$(cat IMAGE_DIGEST)"
+      - name: Publish the launcher and documentation
+        run: |
+          set -euo pipefail
+          sha256sum start.sh docker/compose.yaml docs/local.md IMAGE_DIGEST | sed 's|  docker/|  |;s|  docs/|  |' > SHA256SUMS
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "TachinPose-VET Local $VERSION" \
+              --notes "Local GPU workstation for calibrated stereo and glove inference. Includes the task queue and LeRobot export. See [installation instructions](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/local.md). Image: \`$IMAGE:$VERSION\`. Digest: \`$(cat IMAGE_DIGEST)\`."
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber start.sh docker/compose.yaml docs/local.md IMAGE_DIGEST SHA256SUMS

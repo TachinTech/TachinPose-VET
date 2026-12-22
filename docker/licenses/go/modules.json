@@ -1,0 +1,142 @@
+[
+  {
+    "module": "codeberg.org/sbinet/npyio",
+    "version": "v0.14.0",
+    "hash": [
+      "h1:anRg/xWVzQjagST3bQJNvlB1nqTaHH/pZf8Gqkd1poM="
+    ],
+    "notices": [
+      "codeberg.org_sbinet_npyio_v0.14.0_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/andybalholm/brotli",
+    "version": "v1.1.1",
+    "hash": [
+      "h1:PR2pgnyFznKEugtsUo0xLdDop5SKXd5Qf5ysW+7XdTA="
+    ],
+    "notices": [
+      "github.com_andybalholm_brotli_v1.1.1_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/google/uuid",
+    "version": "v1.6.0",
+    "hash": [
+      "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0="
+    ],
+    "notices": [
+      "github.com_google_uuid_v1.6.0_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/klauspost/compress",
+    "version": "v1.17.9",
+    "hash": [
+      "h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA="
+    ],
+    "notices": [
+      "github.com_klauspost_compress_v1.17.9_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/nlpodyssey/gopickle",
+    "version": "v0.3.0",
+    "hash": [
+      "h1:BLUE5gxFLyyNOPzlXxt6GoHEMMxD0qhsE4p0CIQyoLw="
+    ],
+    "notices": [
+      "github.com_nlpodyssey_gopickle_v0.3.0_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/parquet-go/bitpack",
+    "version": "v1.0.0",
+    "hash": [
+      "h1:AUqzlKzPPXf2bCdjfj4sTeacrUwsT7NlcYDMUQxPcQA="
+    ],
+    "notices": [
+      "github.com_parquet-go_bitpack_v1.0.0_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/parquet-go/jsonlite",
+    "version": "v1.0.0",
+    "hash": [
+      "h1:87QNdi56wOfsE5bdgas0vRzHPxfJgzrXGml1zZdd7VU="
+    ],
+    "notices": [
+      "github.com_parquet-go_jsonlite_v1.0.0_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/parquet-go/parquet-go",
+    "version": "v0.30.1",
+    "hash": [
+      "h1:Oy6ganNrAdFiVwy7wNmWagfPTWA2X9Z3tVHBc7JtuX8="
+    ],
+    "notices": [
+      "github.com_parquet-go_parquet-go_v0.30.1_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/pierrec/lz4/v4",
+    "version": "v4.1.21",
+    "hash": [
+      "h1:yOVMLb6qSIDP67pl/5F7RepeKYu/VmTyEXvuMI5d9mQ="
+    ],
+    "notices": [
+      "github.com_pierrec_lz4_v4_v4.1.21_LICENSE"
+    ]
+  },
+  {
+    "module": "github.com/twpayne/go-geom",
+    "version": "v1.6.1",
+    "hash": [
+      "h1:iLE+Opv0Ihm/ABIcvQFGIiFBXd76oBIar9drAwHFhR4="
+    ],
+    "notices": [
+      "github.com_twpayne_go-geom_v1.6.1_LICENSE"
+    ]
+  },
+  {
+    "module": "golang.org/x/sys",
+    "version": "v0.38.0",
+    "hash": [
+      "h1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc="
+    ],
+    "notices": [
+      "golang.org_x_sys_v0.38.0_LICENSE"
+    ]
+  },
+  {
+    "module": "golang.org/x/text",
+    "version": "v0.34.0",
+    "hash": [
+      "h1:oL/Qq0Kdaqxa1KbNeMKwQq0reLCCaFtqu2eNuSeNHbk="
+    ],
+    "notices": [
+      "golang.org_x_text_v0.34.0_LICENSE"
+    ]
+  },
+  {
+    "module": "gonum.org/v1/gonum",
+    "version": "v0.17.0",
+    "hash": [
+      "h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4="
+    ],
+    "notices": [
+      "gonum.org_v1_gonum_v0.17.0_LICENSE"
+    ]
+  },
+  {
+    "module": "google.golang.org/protobuf",
+    "version": "v1.34.2",
+    "hash": [
+      "h1:6xV6lTsCfpGD21XK49h7MhtcApnLqkfYgPcdHftf6hg="
+    ],
+    "notices": [
+      "google.golang.org_protobuf_v1.34.2_LICENSE"
+    ]
+  }
+]

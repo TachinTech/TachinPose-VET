@@ -1,0 +1,40 @@
+name: tachinpose-vet
+x-app: &app
+  image: ${TACHIN_LOCAL_IMAGE:-ghcr.io/tachintech/tachinpose-vet:1.5.1}
+  user: "${LOCAL_UID:?set LOCAL_UID}:${LOCAL_GID:?set LOCAL_GID}"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+services:
+  prepare:
+    <<: *app
+    command: ["prepare"]
+    environment: [HTTPS_PROXY, HTTP_PROXY, NO_PROXY]
+    volumes:
+      - "${TACHIN_LOCAL_CACHE:-${HOME}/.cache/tachinpose-vet}:/cache"
+  workstation:
+    <<: *app
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    shm_size: 2gb
+    ports:
+      - "127.0.0.1:${TACHIN_LOCAL_PORT:-8820}:5000"
+    environment:
+      LOCAL_DEFAULT_WORKERS: "${TACHIN_LOCAL_WORKERS:-1}"
+      LOCAL_MAX_WORKERS: "${TACHIN_LOCAL_MAX_WORKERS:-1}"
+      LOCAL_INPUT_DISPLAY: "${TACHIN_INPUT:?set TACHIN_INPUT}"
+      LOCAL_OUTPUT_DISPLAY: "${TACHIN_OUTPUT:?set TACHIN_OUTPUT}"
+      EXPORT_MESH: "${EXPORT_MESH:-0}"
+    volumes:
+      - "${TACHIN_INPUT:?set TACHIN_INPUT}:/inputs:ro"
+      - "${TACHIN_OUTPUT:?set TACHIN_OUTPUT}:/output"
+      - "${TACHIN_LOCAL_WORK:-${HOME}/.local/state/tachinpose-vet}:/jobs"
+      - "${TACHIN_LOCAL_CACHE:-${HOME}/.cache/tachinpose-vet}:/cache:ro"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${TACHIN_LOCAL_GPU:-0}"]
+              capabilities: [gpu]
