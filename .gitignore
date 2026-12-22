@@ -21,3 +21,5 @@ __pycache__/
 *.ts
 *.mp4
 *.log
+
+/examples/data/

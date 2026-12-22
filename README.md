@@ -1,6 +1,6 @@
 # TachinPose-VET
 
-[Model weights](https://huggingface.co/Tachintech/TachinPose-VET) · [Input formats](docs/inputs.md) · [Calibration example](docs/calibration.example.json) · [Licenses](THIRD_PARTY_NOTICES.md)
+[Model weights](https://huggingface.co/Tachintech/TachinPose-VET) · [Demo recordings](examples/README.md) · [Input formats](docs/inputs.md) · [Calibration example](docs/calibration.example.json) · [Licenses](THIRD_PARTY_NOTICES.md)
 
 TachinPose-VET reconstructs both hands in 3D from synchronized egocentric stereo video. It combines image features with electromagnetic (EMF) fingertip poses, a glove skeleton and tactile signals from 783 sensing elements per hand. The output includes 21 hand landmarks, wrist transforms and SOMA-Hand parameters for each tracked hand. A vision-only mode accepts calibrated stereo video without glove or IMU recordings.
 
@@ -13,8 +13,10 @@ On Linux with an NVIDIA GPU, Docker and the NVIDIA Container Toolkit, run the fo
 ```bash
 git clone https://github.com/TachinTech/TachinPose-VET.git
 cd TachinPose-VET
-bash start.sh /absolute/path/to/recordings /absolute/path/to/results
+bash start.sh --demo
 ```
+
+The demo downloads the 30-second ball recording (about 69 MB). It requires curl, unzip and GNU coreutils. Select **ball_handling** and click **Run selected**. Use `bash start.sh --demo all` for both ball and pen recordings, or `bash start.sh /absolute/path/to/recordings /absolute/path/to/results` for your own data. [Preview both recordings](https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/demo_preview.mp4) · [Example data terms](examples/DATA_LICENSE.txt)
 
 Open [the workstation](http://127.0.0.1:8820) to queue recordings. Choose **Vision only** for stereo without gloves or **World** for visual-inertial tracking and LeRobot export. See the [workstation guide](docs/local.md) for inputs, GPU settings, offline use and source builds.
 
@@ -43,6 +45,13 @@ Review the [component licenses](THIRD_PARTY_NOTICES.md) before downloading. The 
 ```bash
 python download_weights.py
 python download_weights.py --check
+```
+
+To test the installation with stereo video and glove signals, run the following commands. See the [example guide](examples/README.md) for vision-only and World modes. The recordings retain the device's unverified calibration warning.
+
+```bash
+bash examples/download_examples.sh ball
+python infer.py --input examples/data/ball_handling --mode camera --output outputs/ball_camera
 ```
 
 | Source | Installed files | Local directory |
@@ -124,4 +133,4 @@ The frame axis contains every paired stereo timestamp. Hand order is left, right
 
 ## License
 
-TachinTech releases its code under the [Apache License 2.0](LICENSE). Third-party code, weights and assets retain their [respective licenses](THIRD_PARTY_NOTICES.md).
+TachinTech releases its code under the [Apache License 2.0](LICENSE). The [example data terms](examples/DATA_LICENSE.txt) allow downloading, running and testing the recordings with TachinPose-VET. Third-party code, weights and assets retain their [respective licenses](THIRD_PARTY_NOTICES.md).

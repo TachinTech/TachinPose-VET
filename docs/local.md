@@ -16,6 +16,14 @@ Open [http://127.0.0.1:8820](http://127.0.0.1:8820). Browse the input directory,
 
 The launcher uses `ghcr.io/tachintech/tachinpose-vet:1.5.1`. If the default image cannot be pulled, a full source checkout can build it locally. The first run downloads about 4.6 GB of [model assets](../THIRD_PARTY_NOTICES.md) in addition to the image. Allow extra space for decoded frames, intermediate files and exported episodes.
 
+## Try the demo recordings
+
+Use `bash start.sh --demo` from the repository root or with the standalone [release launcher](https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/start.sh). The launcher downloads the verified helper if needed. Install curl, unzip and GNU coreutils first. The first launch adds the ball recording. Use `bash start.sh --demo pen` for the pen recording, or `bash start.sh --demo all 8820` for both. Choose a free port if another workstation is running.
+
+Open the workstation, select a recording and click **Run selected**. Auto uses World on both examples. The demo uses container `tachinpose_vet_demo`, queue `~/.local/state/tachinpose-vet-demo`, inputs `examples/data/` and outputs `outputs/demo/` relative to the launcher. Run `docker start tachinpose_vet_demo` to restart it. With an existing demo, use `bash examples/download_examples.sh all` and refresh the browser to add the other recording.
+
+Both clips have unverified recorder calibration. See the [example guide](https://github.com/TachinTech/TachinPose-VET/blob/main/examples/README.md) for expected outputs, checksums and [data terms](https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/DATA_LICENSE.txt).
+
 ## Choose a mode
 
 | UI selection | Required recording | Output below each session |

@@ -1,8 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 die() { echo "$*" >&2; exit 1; }
-(( $# == 2 || $# == 3 )) || die "Usage: bash start.sh INPUT_ROOT OUTPUT_ROOT [PORT]"
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+usage() {
+    echo "Usage: bash start.sh INPUT_ROOT OUTPUT_ROOT [PORT]"
+    echo "       bash start.sh --demo [ball|pen|all] [PORT]"
+}
+demo=
+case "${1:-}" in
+    --help|-h) usage; exit 0 ;;
+    --demo)
+        (( $# <= 3 )) || { usage >&2; exit 2; }
+        demo=${2:-ball}
+        case "$demo" in ball|pen|all) ;; *) usage >&2; exit 2 ;; esac
+        : "${TACHIN_LOCAL_CONTAINER:=tachinpose_vet_demo}"
+        : "${TACHIN_LOCAL_WORK:=$HOME/.local/state/tachinpose-vet-demo}"
+        set -- "$here/examples/data" "$here/outputs/demo" "${3:-8820}"
+        ;;
+    *) (( $# == 2 || $# == 3 )) || { usage >&2; exit 2; } ;;
+esac
 image=${TACHIN_LOCAL_IMAGE:-ghcr.io/tachintech/tachinpose-vet:1.5.1}
 name=${TACHIN_LOCAL_CONTAINER:-tachinpose_vet_local}
 port=${3:-8820}
@@ -19,8 +35,7 @@ if (( memory >= 44000 )); then limit=4
 elif (( memory >= 22000 )); then limit=2
 fi
 [[ "$workers" =~ ^[1-4]$ ]] && (( workers <= limit )) || die "Workers must be 1..$limit for GPU $gpu"
-input=$(realpath -e -- "$1")
-[[ -d "$input" ]] || die "Expected a directory of recordings"
+input=$(realpath -m -- "$1")
 output=$(realpath -m -- "$2")
 work=$(realpath -m -- "${TACHIN_LOCAL_WORK:-$HOME/.local/state/tachinpose-vet}")
 cache=$(realpath -m -- "${TACHIN_LOCAL_CACHE:-$HOME/.cache/tachinpose-vet}")
@@ -37,6 +52,29 @@ done
 if docker container inspect "$name" >/dev/null 2>&1; then
     die "Container $name already exists. Use docker start $name or choose another TACHIN_LOCAL_CONTAINER."
 fi
+if [[ -n "$demo" ]]; then
+    helper_hash=881b8b471c8570ede4b49ddefc0c4cd171ec373e6bc1560f5229e989076b36c5
+    # A standalone release launcher can fetch its pinned helper on first use.
+    helper="$here/examples/download_examples.sh"
+    if [[ ! -f "$helper" && -f "$here/download_examples.sh" ]]; then
+        helper="$here/download_examples.sh"
+    fi
+    if [[ ! -f "$helper" ]]; then
+        mkdir -p -- "$here/examples"
+        helper="$here/examples/download_examples.sh"
+        temp=$(mktemp -- "$here/examples/.helper.XXXXXXXX")
+        trap 'rm -f -- "$temp"' EXIT
+        curl -fsSL --retry 3 --connect-timeout 20 --proto '=https' --proto-redir '=https' \
+          https://github.com/TachinTech/TachinPose-VET/releases/download/v1.5.1/download_examples.sh -o "$temp"
+        (cd "$here/examples" && echo "$helper_hash  ${temp##*/}" | sha256sum --check --status -) ||
+          die "Example downloader checksum failed."
+        mv -nT -- "$temp" "$helper"
+    fi
+    [[ $(sha256sum < "$helper") == "$helper_hash  -" ]] ||
+      die "Example downloader checksum failed. Use the helper from the same release."
+    bash "$helper" "$demo" "$input"
+fi
+[[ -d "$input" ]] || die "Expected a directory of recordings"
 if ! docker image inspect "$image" >/dev/null 2>&1; then
     if ! docker pull "$image"; then
         [[ -z "${TACHIN_LOCAL_IMAGE:-}" && -f "$here/docker/Dockerfile" ]] || die "Cannot pull $image"

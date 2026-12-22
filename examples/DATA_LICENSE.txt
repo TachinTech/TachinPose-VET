@@ -1,0 +1,14 @@
+TachinPose-VET example data terms
+Copyright 2026 TachinTech. All rights reserved.
+
+These terms cover the ball_handling and pen_handling recordings, their
+associated sensor and calibration data, and the demonstration preview.
+
+TachinTech permits you to download, unpack and run these examples for the
+sole purpose of testing TachinPose-VET. You may keep local copies and
+inspect the resulting outputs for that purpose. No permission is granted
+to redistribute the recordings or preview, train models on these data, or
+use the data for other purposes. Contact TachinTech for other uses.
+
+The examples are provided as is, without warranties. The Apache-2.0
+license for the source code does not apply to these example data.
