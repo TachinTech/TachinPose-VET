@@ -1,6 +1,6 @@
 # TachinPose-VET
 
-[Model weights](https://huggingface.co/Tachintech/TachinPose-VET) · [Demo recordings](examples/README.md) · [Input formats](docs/inputs.md) · [Calibration example](docs/calibration.example.json) · [Licenses](THIRD_PARTY_NOTICES.md)
+[Project website](https://tachintech.github.io/TachinPose-VET/) · [Paper](https://arxiv.org/abs/2612.04906) · [Model weights](https://huggingface.co/Tachintech/TachinPose-VET) · [Demo recordings](examples/README.md) · [Input formats](docs/inputs.md) · [Calibration example](docs/calibration.example.json) · [Licenses](THIRD_PARTY_NOTICES.md)
 
 TachinPose-VET reconstructs both hands in 3D from synchronized egocentric stereo video. It combines image features with electromagnetic (EMF) fingertip poses, a glove skeleton and tactile signals from 783 sensing elements per hand. The output includes 21 hand landmarks, wrist transforms and SOMA-Hand parameters for each tracked hand. A vision-only mode accepts calibrated stereo video without glove or IMU recordings.
 

@@ -3,17 +3,189 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official research project page for TachinPose-VET.">
-  <title>TachinPose-VET</title>
-  <link rel="stylesheet" href="./assets/site.css">
+  <title>TachinPose-VET | Egocentric 3D Hand Tracking</title>
+  <meta name="description" content="TachinPose-VET tracks both hands in 3D from egocentric stereo video, electromagnetic observations and full-hand tactile signals. Watch four demos and try the open-source inference code.">
+  <meta name="theme-color" content="#184cb8">
+  <meta property="og:title" content="TachinPose-VET · Egocentric 3D Hand Tracking">
+  <meta property="og:description" content="Track 21 landmarks per hand with stereo vision, electromagnetic sensing and touch. Explore real demonstrations, code, weights and data.">
+  <meta property="og:image" content="https://tachintech.github.io/TachinPose-VET/assets/site/images/sandwich.webp">
+  <meta property="og:url" content="https://tachintech.github.io/TachinPose-VET/">
+  <link rel="canonical" href="https://tachintech.github.io/TachinPose-VET/">
+  <link rel="icon" type="image/png" href="./assets/site/images/logo.png">
+  <link rel="stylesheet" href="./assets/site.css?v=2">
+  <script defer src="./assets/site.js"></script>
 </head>
-<body>
-  <main class="project">
-    <header class="hero">
-      <p class="eyebrow">Research project</p>
-      <h1>TachinPose-VET</h1>
-      <p class="status">Coming soon</p>
-    </header>
+<body id="top">
+  <a class="skip" href="#demos">Skip to demonstrations</a>
+  <header>
+    <nav aria-label="Page sections">
+      <a class="home" href="#top" aria-label="TachinTech · Back to top"><img src="./assets/site/images/logo.png" alt="Tachin 途见科技" width="568" height="205"></a>
+      <a href="#demos" aria-current="location">Demos</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#quick-start">Quick Start</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>TachinPose<span>-VET</span></h1>
+      <p class="subtitle">Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing</p>
+      <p class="authors">Baojun Guo, Yingtian Xu, Yi Liu, Liangsong Lu, Qing Zhu, Ziqi Zhang, Siyuan Wang, Yuan Yin, Jiancheng Lai</p>
+      <strong>TachinTech</strong>
+      <div class="links">
+        <a href="https://github.com/TachinTech/TachinPose-VET">GitHub</a>
+        <a href="https://arxiv.org/abs/2612.04906">arXiv</a>
+        <a href="https://huggingface.co/Tachintech/TachinPose-VET">Model Weights</a>
+        <a href="https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E">Dataset</a>
+      </div>
+    </div>
+
+    <section id="demos" aria-labelledby="demo-title">
+      <div class="player">
+        <video controls playsinline muted loop preload="metadata" width="1152" height="864"
+          poster="./assets/site/images/sandwich.webp" src="./assets/site/videos/sandwich.mp4"
+          aria-label="Sandwich preparation with projected hand landmarks" aria-describedby="legend"></video>
+        <a class="fallback" hidden href="./assets/site/videos/sandwich.mp4">Open video file ↗</a>
+      </div>
+      <aside>
+        <div class="top"><h2 id="demo-title">Tracking demos</h2><span>4 scenes</span></div>
+        <div class="list">
+          <a class="scene" href="./assets/site/videos/sandwich.mp4" aria-current="true">
+            <img src="./assets/site/images/sandwich.webp" width="160" height="120" alt="">
+            <span><b>Sandwich preparation</b><small>0:30</small></span>
+          </a>
+          <a class="scene" href="./assets/site/videos/box_sealing.mp4">
+            <img src="./assets/site/images/box_sealing.webp" width="160" height="120" alt="">
+            <span><b>Box sealing</b><small>0:30</small></span>
+          </a>
+          <a class="scene" href="./assets/site/videos/egg_peeling.mp4">
+            <img src="./assets/site/images/egg_peeling.webp" width="160" height="120" alt="">
+            <span><b>Egg peeling</b><small>0:30</small></span>
+          </a>
+          <a class="scene" href="./assets/site/videos/packing.mp4">
+            <img src="./assets/site/images/packing.webp" width="160" height="120" alt="">
+            <span><b>Glove packing</b><small>0:30</small></span>
+          </a>
+        </div>
+        <div class="legend" id="legend"><i></i>Left hand<i></i>Right hand<span>21 joints per hand</span></div>
+      </aside>
+    </section>
+    <div class="highlights">
+      <p><strong>3D hand tracking on gloved demonstrations</strong><br>Error reduction relative to the EgoHand-based stereo baseline on held-out sessions.</p>
+      <div><b>27.47%</b>PA-MPJPE</div>
+      <div><b>14.04%</b>Rel-MPJPE</div>
+      <div><b>4.63%</b>Abs-MPJPE</div>
+    </div>
+
+    <section id="method" class="block">
+      <h2>Method</h2>
+      <p class="intro">Sensing gloves change how hands look on camera. TachinPose-VET combines stereo video with electromagnetic and tactile observations from the gloves to reconstruct both hands in 3D.</p>
+      <p class="note hint">Select a stage in the diagram to see how it works.</p>
+      <div class="diagram">
+        <a href="./assets/site/images/architecture.webp" target="_blank" rel="noopener">
+          <img loading="lazy" width="2240" height="1232" src="./assets/site/images/architecture.webp" alt="Three stages of TachinPose-VET, from calibrated stereo images and glove tokens to temporal memory and 3D landmarks. Open full diagram.">
+        </a>
+        <div class="stages" aria-label="Explore the architecture">
+          <button data-stage="a" aria-pressed="false">Stereo encoding</button>
+          <button data-stage="b" aria-pressed="false">Glove conditioning</button>
+          <button data-stage="c" aria-pressed="false">Temporal reconstruction</button>
+        </div>
+      </div>
+      <div class="explanation">
+        <p data-note="a"><strong>Stereo encoding.</strong> A shared image encoder processes both views. Camera calibration guides attention toward corresponding regions in the second view.</p>
+        <p data-note="b"><strong>Glove conditioning.</strong> Five electromagnetic (EMF) fingertip sensors, a 21-point glove skeleton and 783 tactile sensing elements per hand refine the visual features. Each tactile signal retains its location on the fingers or palm.</p>
+        <p data-note="c"><strong>Temporal reconstruction.</strong> The model combines eight frames with motion history and predicts SOMA-Hand geometry and 21 landmarks per hand. Independent optical motion capture (MoCap) supplies supervision during training.</p>
+        <a class="more" href="./assets/site/images/architecture.webp" target="_blank" rel="noopener">Full diagram ↗</a>
+      </div>
+    </section>
+
+    <section id="results" class="block">
+      <h2>Results</h2>
+      <p class="intro">EMF accounts for most of the improvement in finger articulation. Adding tactile signals to stereo and EMF further reduces all three joint errors, while wrist localization remains similar to the visual baseline.</p>
+      <div class="metrics" aria-label="Select a joint error metric">
+        <button aria-pressed="true">PA-MPJPE</button><button aria-pressed="false">Rel-MPJPE</button><button aria-pressed="false">Abs-MPJPE</button>
+      </div>
+      <div class="chart" hidden>
+        <p id="metric-description" aria-live="polite"></p>
+        <div class="bars"></div>
+      </div>
+      <details open>
+        <summary>All joint errors in millimeters</summary>
+        <table>
+          <thead><tr><th scope="col">Inputs</th><th scope="col">PA-MPJPE</th><th scope="col">Rel-MPJPE</th><th scope="col">Abs-MPJPE</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Stereo only</th><td>3.3679</td><td>5.3151</td><td>10.2497</td></tr>
+            <tr><th scope="row">Stereo + EMF</th><td>2.5017</td><td>4.6484</td><td>9.8714</td></tr>
+            <tr><th scope="row">Stereo + tactile</th><td>3.3317</td><td>5.2724</td><td>10.2577</td></tr>
+            <tr><th scope="row">Stereo + EMF + tactile</th><td>2.4427</td><td>4.5688</td><td>9.7748</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p class="note">Lower is better. Values are the mean of the final checkpoints at epoch 10 for seeds 17 and 42. All four models used the same split of 132 training and 29 validation sessions. <a href="https://arxiv.org/html/2612.04906v1#S5">Experimental protocol ↗</a></p>
+    </section>
+
+    <section id="dataset" class="block">
+      <h2>Dataset</h2>
+      <div class="data-grid">
+        <div>
+          <h3>Paper evaluation</h3>
+          <p>Three operators recorded 161 sessions with synchronized stereo video, EMF, tactile signals and optical MoCap. The study covers 144,626 stereo pairs.</p>
+          <a class="more" href="https://arxiv.org/html/2612.04906v1#S4">Collection protocol ↗</a>
+        </div>
+        <a class="capture" href="./assets/site/images/capture.webp" target="_blank" rel="noopener">
+          <img loading="lazy" src="./assets/site/images/capture.webp" width="2240" height="1340" alt="Study hardware and synchronized streams, including the optical MoCap labels, egocentric stereo cameras and sensing gloves. Open full diagram.">
+        </a>
+        <div>
+          <h3>Public release · TachinGlove Pro-E</h3>
+          <p>Explore 369 raw recording sessions with stereo video, tactile and EMF signals, and inertial measurements. The LeRobot release contains 625 episodes with estimated poses for both hands.</p>
+          <a class="more" href="https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E">Explore dataset on Hugging Face ↗</a>
+          <p class="note">Dataset license · CC BY-NC 4.0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start" class="block">
+      <h2>Quick Start</h2>
+      <p class="intro">Run the sandwich demo on Linux with an NVIDIA GPU, Docker and the NVIDIA Container Toolkit. Install Git, curl, unzip and GNU coreutils first.</p>
+      <div class="snippet">
+        <button class="copy" hidden>Copy commands</button>
+        <pre><code>git clone https://github.com/TachinTech/TachinPose-VET.git
+cd TachinPose-VET
+bash start.sh --demo</code></pre>
+      </div>
+      <p>The launcher downloads the model files and the recording on first use. Open <code>http://127.0.0.1:8820</code>, select <strong>sandwich</strong> and click <strong>Run selected</strong>. Use <code>--demo all</code> on first launch to include glove packing.</p>
+      <div class="guides">
+        <a href="https://github.com/TachinTech/TachinPose-VET/blob/main/docs/local.md">Docker workstation ↗</a>
+        <a href="https://github.com/TachinTech/TachinPose-VET#option-b--python-inference">Python inference ↗</a>
+        <a href="https://github.com/TachinTech/TachinPose-VET/blob/main/examples/README.md">Example recordings ↗</a>
+      </div>
+    </section>
+
+    <section id="citation" class="block">
+      <h2>Citation</h2>
+      <div class="guides"><a href="https://arxiv.org/abs/2612.04906">arXiv:2612.04906 ↗</a><a href="https://arxiv.org/pdf/2612.04906">Paper PDF ↗</a></div>
+      <div class="snippet">
+        <button class="copy" hidden>Copy BibTeX</button>
+        <pre><code>@article{guo2026tachinposevet,
+  title = {{TachinPose-VET}: Egocentric 3D Hand Tracking with Vision,
+           Electromagnetic, and Tactile Sensing},
+  author = {Guo, Baojun and Xu, Yingtian and Liu, Yi and Lu, Liangsong and
+            Zhu, Qing and Zhang, Ziqi and Wang, Siyuan and Yin, Yuan and Lai, Jiancheng},
+  journal = {arXiv preprint arXiv:2612.04906},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.04906}
+}</code></pre>
+      </div>
+    </section>
   </main>
+  <footer>
+    <span>© 2026 TachinTech</span>
+    <a href="https://github.com/TachinTech/TachinPose-VET/blob/main/LICENSE">Code license</a>
+    <a href="https://huggingface.co/Tachintech/TachinPose-VET#license-and-attribution">Model terms</a>
+    <a href="https://github.com/TachinTech/TachinPose-VET/blob/main/examples/DATA_LICENSE.txt">Example terms</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
